@@ -45,8 +45,8 @@ const EVENT = {
 };
 // Razorpay page opened by the "Register & Pay" button.
 const REGISTER_LINK = "https://rzp.io/rzp/qmOxfLFC";
-/** Where "Login/Register" in the navbar goes. "#login" stays on this page: replace it with the real link. */
-const LOGIN_LINK = "#login";
+/** Where "Login/Register" in the navbar goes. */
+const LOGIN_LINK = "https://graduation-day-two.vercel.app";
 const TBA = "Announcing soon";
 const show = (v: string) => v || TBA;
 const detailsPending = !EVENT.date || !EVENT.time || !EVENT.venue || !EVENT.location;
@@ -366,7 +366,7 @@ function Index() {
             <br />
             <span className="hero-title-gold font-display">MEGA GRADUATION EVENT 2026</span>
           </h1>
-          <p className="mt-6 max-w-lg text-lg font-medium text-foreground/85">
+          <p className="mt-4 max-w-lg text-[clamp(.9rem,2.6vw,1.125rem)] font-medium text-foreground/85 lg:mt-6 lg:text-lg">
             Celebrating Innovation. Recognizing Excellence. Empowering the Next Generation of AI
             Creators.
           </p>

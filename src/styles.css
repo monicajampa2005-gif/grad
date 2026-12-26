@@ -176,15 +176,15 @@
 @layer components {
   .hero {
     --orbit-seconds: 12s;            /* one full turn; lower is faster */
-    --half: min(66vw, 340px);        /* radius of the half circle */
+    --half: min(32vw, 320px);        /* radius of the half circle */
     --orbit: calc(var(--half) * .76); /* radius of the icons' path */
     --orbit-icon: calc(var(--half) * .2);
-    --edge: 1.25rem;                           /* gap between the disc and the right edge of the screen */
+    --edge: clamp(.75rem, 4vw, 2.5rem);        /* gap between the disc and the right edge of the screen */
     display: grid;
     min-height: 100vh;
   }
-  .hero-content { position: relative; padding: 7rem 1.25rem 3rem; max-width: 42rem; }
-  .hero-title { font-size: clamp(2rem, 8.6vw, 3.25rem); text-wrap: balance; }
+  .hero-content { position: relative; }
+  .hero-title { font-size: clamp(1.1rem, 5.8vw, 3.25rem); text-wrap: balance; }
   .hero-title-gold {
     display: block;
     text-wrap: balance;
@@ -198,10 +198,10 @@
     position: relative;
     display: flex;
     align-items: center;
-    padding: 2.5rem 0;
+    padding: 1.5rem 0;
     overflow: hidden;
-    mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); /* light fades out softly */
-    min-height: calc(var(--half) * 2 + 5rem);
+    mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); /* light fades out softly */
+    min-height: calc(var(--half) * 2 + 3rem);
   }
   .hero-light {
     position: absolute;
@@ -223,11 +223,20 @@
     box-shadow: 22px 0 70px -8px rgb(255 255 255 / .5), inset -16px 0 46px -18px rgb(255 255 255 / .55); /* white light on the right side */
   }
 
+  /* Phones and tablets: title and disc side by side, then the details and buttons across the full width */
+  @media (width < 64rem) {
+    .hero { grid-template-columns: 1fr calc(var(--half) * 1.43 + var(--edge)); align-content: center; padding: 6.5rem 0 3rem 1rem; }
+    .hero-content { display: contents; }
+    .hero-content > * { position: relative; grid-column: 1 / -1; margin-right: 1rem; }
+    .hero-content > .hero-title { grid-area: 1 / 1; align-self: end; margin-right: 0; }
+    .hero-content > p { grid-area: 2 / 1; margin-right: 0; }
+    .hero-art { grid-area: 1 / 2 / span 2; }
+  }
   @media (width >= 64rem) {
     .hero { --edge: max(var(--page-side), 16vw - 7.7rem); --half: clamp(265px, min(31vw, 55vh - 4.25rem), 560px); grid-template-columns: 1fr 1fr; }
     .hero-content { align-self: center; width: 100%; max-width: 62rem; padding: 6rem 1rem 3rem var(--page-side); }
     .hero-title { font-size: clamp(2.4rem, 3.5vw, 4.5rem); }
-    .hero-art { padding: 5.75rem 0 1rem; min-height: calc(var(--half) * 2 + 6.75rem); }
+    .hero-art { mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); padding: 5.75rem 0 1rem; min-height: calc(var(--half) * 2 + 6.75rem); }
   }
 
   /* Only the right half shows: icons fade in and out at the straight edge */
@@ -679,7 +688,6 @@
     transform: translate(50%, -50%) rotate(-4deg);
     animation: certificate-bob 2.3s ease-in-out infinite alternate, certificate-sway 3.1s ease-in-out infinite alternate;
   }
-  @media (40rem <= width < 64rem) { .hero { --edge: 10vw; } }
   @media (width >= 40rem) { .hero-certificate { font-size: calc(var(--half) / 36.5); } }
   @media (width >= 64rem) { .hero-certificate { top: calc(50% + 2.375rem); } } /* matches the uneven padding of .hero-art */
   @keyframes certificate-bob { from { translate: 0 calc(var(--rise) * -1); } to { translate: 0 var(--rise); } }
