@@ -230,6 +230,7 @@
     .hero-content > * { position: relative; grid-column: 1 / -1; margin-right: 1rem; }
     .hero-content > .hero-title { grid-area: 1 / 1; align-self: end; margin-right: 0; }
     .hero-content > p { grid-area: 2 / 1; margin-right: 0; }
+    .hero-title-gold { background-image: linear-gradient(to bottom, #ffd029, #ffa400); filter: drop-shadow(0 2px 5px rgb(0 0 30 / .75)); } /* deeper gold: small letters look washed out in the pale one */
     .hero-art { grid-area: 1 / 2 / span 2; }
   }
   @media (width >= 64rem) {
@@ -811,6 +812,15 @@
     .location { display: flex; flex-direction: column-reverse; }
     .location-info { width: 100%; }
     .city { --w: min(150vw, 60rem); width: var(--w); margin: 1rem 0 0 calc(50% - var(--w) / 2); flex: none; }
+    /* The drawing is much smaller here, so lines are thicker and colours brighter */
+    .city-ground { fill: #04042a; stroke: #93a0ff; stroke-width: 4; }
+    .city-street-glow { stroke-width: 24; opacity: .6; }
+    .city-street { stroke: #fff; stroke-width: 6; }
+    .city-route { stroke-width: 12; }
+    .city-left { fill: #3d45d6; }
+    .city-right { fill: #232994; }
+    .city-roof { fill: #8f9dff; stroke: #dfe5ff; stroke-width: 2; }
+    .city-window { fill: #ffdf6b; stroke: #ffdf6b; stroke-width: 1.5; }
   }
   @media (width >= 64rem) {
     .location { --map: min(93vw, 86rem); min-height: calc(var(--map) * .593 + 1.6rem); padding: calc(var(--section-gap) / 2) var(--page-side) 3rem; }

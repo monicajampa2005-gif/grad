@@ -82,19 +82,19 @@ export function CityMap() {
             <feGaussianBlur stdDeviation="9" />
           </filter>
         </defs>
-        <path d={GROUND} fill="#0b0b46" stroke="#5a66ff" strokeWidth="1.5" />
+        <path d={GROUND} className="city-ground" fill="#0b0b46" stroke="#5a66ff" strokeWidth="1.5" />
         <g fill="none" strokeLinejoin="round">
-          <path d={STREETS} stroke="#6f86ff" strokeWidth="16" opacity=".35" filter="url(#city-blur)" />
-          <path d={STREETS} stroke="#c9d4ff" strokeWidth="3" />
+          <path d={STREETS} className="city-street-glow" stroke="#6f86ff" strokeWidth="16" opacity=".35" filter="url(#city-blur)" />
+          <path d={STREETS} className="city-street" stroke="#c9d4ff" strokeWidth="3" />
           <path d={ROUTE} stroke="#ffc42e" strokeWidth="15" opacity=".8" filter="url(#city-blur)" />
-          <path d={ROUTE} stroke="#ffc42e" strokeWidth="6" />
+          <path d={ROUTE} className="city-route" stroke="#ffc42e" strokeWidth="6" />
         </g>
         {CITY.map(({ left, right, roof, gold, ice }) => (
           <g key={roof}>
-            <path d={left} fill="#1a1a7c" />
-            <path d={right} fill="#111157" />
-            <path d={roof} fill="#3d3dd4" stroke="#8d9bff" strokeWidth=".8" />
-            {gold && <path d={gold} fill="#ffd97a" />}
+            <path d={left} className="city-left" fill="#1a1a7c" />
+            <path d={right} className="city-right" fill="#111157" />
+            <path d={roof} className="city-roof" fill="#3d3dd4" stroke="#8d9bff" strokeWidth=".8" />
+            {gold && <path d={gold} className="city-window" fill="#ffd97a" />}
             {ice && <path d={ice} fill="#b9c6ff" />}
           </g>
         ))}
