@@ -354,6 +354,18 @@
     transition: box-shadow .25s ease, filter .25s ease;
   }
   .navbar-cta:is(:hover, :focus-visible) { filter: brightness(1.18); box-shadow: 0 0 32px 0 color-mix(in oklab, var(--gold) 65%, transparent), inset 0 1px 0 rgb(255 240 190 / .5); }
+  /* Login/Register: the same button in blue glass */
+  .navbar-login {
+    border-color: rgb(122 156 255 / .8);
+    background:
+      radial-gradient(45% 55% at 38% 100%, rgb(110 150 255 / .7), transparent),
+      linear-gradient(to bottom, rgb(28 40 120 / .6), rgb(38 58 170 / .75));
+    box-shadow: 0 0 20px -4px rgb(96 130 255 / .65), inset 0 1px 0 rgb(205 220 255 / .35);
+    color: #f1f4ff;
+    text-shadow: 0 1px 3px rgb(4 8 40 / .8);
+  }
+  .navbar-login:is(:hover, :focus-visible) { box-shadow: 0 0 32px 0 rgb(96 130 255 / .7), inset 0 1px 0 rgb(205 220 255 / .5); }
+  @media (width >= 64rem) and (width < 72rem) { .navbar-cta { padding-inline: .85rem; font-size: .875rem; } } /* small laptops */
 }
 /* ── Event details ── floating frosted-glass cards with a point of light on the edge.
    Scattered on purpose: positions and angles are set per card below. */

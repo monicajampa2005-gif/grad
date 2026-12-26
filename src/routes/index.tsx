@@ -45,6 +45,8 @@ const EVENT = {
 };
 // Razorpay page opened by the "Register & Pay" button.
 const REGISTER_LINK = "https://rzp.io/rzp/qmOxfLFC";
+/** Where "Login/Register" in the navbar goes. "#login" stays on this page: replace it with the real link. */
+const LOGIN_LINK = "#login";
 const TBA = "Announcing soon";
 const show = (v: string) => v || TBA;
 const detailsPending = !EVENT.date || !EVENT.time || !EVENT.venue || !EVENT.location;
@@ -349,7 +351,11 @@ function Index() {
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <Navbar links={NAV_LINKS} cta={["Discover the Event", "#event"]} />
+      <Navbar
+        links={NAV_LINKS}
+        login={["Login/Register", LOGIN_LINK]}
+        cta={["Discover the Event", "#event"]}
+      />
 
       {/* Hero */}
       <section id="home" className="hero relative overflow-hidden">
