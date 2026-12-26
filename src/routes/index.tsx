@@ -28,37 +28,39 @@ import sunoLogo from "@/assets/ai-tools/suno.svg";
 import lovableLogo from "@/assets/ai-tools/lovable.svg";
 import { Certificate } from "@/components/grad/Certificate";
 import { CityMap } from "@/components/grad/CityMap";
+import { DaysLeft } from "@/components/grad/DaysLeft";
 import { EventTimeline, type EventDetail } from "@/components/grad/EventTimeline";
 import { Footer } from "@/components/grad/Footer";
 import { Journey } from "@/components/grad/Journey";
 import { Navbar } from "@/components/grad/Navbar";
 import { PassTicket } from "@/components/grad/PassTicket";
 
-// Event details — fill these in once announced. Empty values show "Announcing soon".
+// Event details. An empty date, time or venue shows "Announcing soon"; `address` (street) and `location`
+// (area or city) are optional: without them the page links to the map instead.
 const EVENT = {
-  date: "",
-  time: "",
-  venue: "",
+  startsAt: "2027-01-03T10:00:00+05:30", // the "days to go" count uses this: change it together with date and time
+  date: "Sunday, 3rd\u00a0January 2027",
+  time: "10 AM to 6 PM",
+  venue: "Shilpakala Vedika",
   address: "",
-  location: "",
-  mapsLink: "",
+  location: "Madhapur, Hyderabad",
+  mapsLink: "https://maps.app.goo.gl/4SLKw3A5QxNwG3Tm9?g_st=ac",
 };
 // Opened by "Register & Pay" and by "Login/Register" in the navbar.
 const REGISTER_LINK = "https://graduation-day-two.vercel.app";
 const TBA = "Announcing soon";
 const show = (v: string) => v || TBA;
-const detailsPending = !EVENT.date || !EVENT.time || !EVENT.venue || !EVENT.location;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Telugu AI Bootcamp 2.0 – Mega Graduation Event 2026 | Super AI Academy" },
+      { title: "Telugu AI Bootcamp 2.0 – Mega Graduation Event 2027 | Super AI Academy" },
       {
         name: "description",
         content:
-          "Join the Telugu AI Bootcamp 2.0 Mega Graduation Event 2026 by Super AI Academy — celebrating our graduates and their AI journey.",
+          "Join the Telugu AI Bootcamp 2.0 Mega Graduation Event 2027 by Super AI Academy — celebrating our graduates and their AI journey.",
       },
-      { property: "og:title", content: "Telugu AI Bootcamp 2.0 – Mega Graduation Event 2026" },
+      { property: "og:title", content: "Telugu AI Bootcamp 2.0 – Mega Graduation Event 2027" },
       {
         property: "og:description",
         content:
@@ -253,7 +255,7 @@ type EventCard = {
   title: string;
   text: string;
   /** The announced detail. Leave empty to show "Announcing soon". */
-  value?: string;
+  value?: string | undefined;
   link?: [label: string, href: string] | undefined;
 };
 
@@ -264,7 +266,7 @@ function GlassCard({ slot, icon: Icon, title, text, value, link }: EventCard) {
       <article className="event-card">
         <Icon aria-hidden className="event-icon" />
         <h3 className="event-title">{title}</h3>
-        {value && <p className="mt-2 text-lg font-semibold text-gold">{value}</p>}
+        {value && <p className="mt-2 text-balance text-lg font-semibold text-gold">{value}</p>}
         <p className="event-text">{text}</p>
         {value === "" && <span className="event-pill">{TBA}</span>}
         {link && (
@@ -287,7 +289,7 @@ function Index() {
     {
       slot: "main",
       icon: Sparkles,
-      title: "Mega Graduation Event 2026",
+      title: "Mega Graduation Event 2027",
       text: "Telugu AI Bootcamp 2.0 by Super AI Academy. Celebrating our graduates and their AI journey.",
       link: ["About the bootcamp", "#about"],
     },
@@ -303,7 +305,7 @@ function Index() {
       icon: Clock,
       title: "Time",
       value: EVENT.time,
-      text: "When the ceremony begins.",
+      text: "A full day of celebration.",
     },
     {
       slot: "venue",
@@ -316,7 +318,7 @@ function Index() {
       slot: "location",
       icon: MapPin,
       title: "Location",
-      value: EVENT.location,
+      value: EVENT.location || (EVENT.mapsLink ? undefined : ""),
       text: "How to find us on the day.",
       link: EVENT.mapsLink ? ["Get directions", EVENT.mapsLink] : undefined,
     },
@@ -339,7 +341,13 @@ function Index() {
     { icon: Calendar, label: "Date", value: show(EVENT.date), tone: "blue" },
     { icon: Clock, label: "Time", value: show(EVENT.time), tone: "ice" },
     { icon: Building2, label: "Venue", value: show(EVENT.venue), tone: "violet" },
-    { icon: MapPin, label: "Location", value: show(EVENT.location), tone: "gold" },
+    {
+      icon: MapPin,
+      label: "Location",
+      value: EVENT.location || (EVENT.mapsLink ? "Open in Google Maps" : TBA),
+      href: EVENT.mapsLink,
+      tone: "gold",
+    },
   ];
   const ticketDetails = [
     ["Date", show(EVENT.date)],
@@ -359,15 +367,27 @@ function Index() {
       <section id="home" className="hero relative overflow-hidden">
         <Particles />
         <div className="hero-content">
-          <h1 className="hero-title font-bold leading-tight tracking-tight">
-            TELUGU AI BOOTCAMP 2.0
-            <br />
-            <span className="hero-title-gold font-display">MEGA GRADUATION EVENT 2026</span>
-          </h1>
-          <p className="mt-4 max-w-lg text-[clamp(.9rem,2.6vw,1.125rem)] font-medium text-foreground/85 lg:mt-6 lg:text-lg">
-            Celebrating Innovation. Recognizing Excellence. Empowering the Next Generation of AI
-            Creators.
-          </p>
+          <div className="hero-intro">
+            <h1 className="hero-title font-bold leading-tight tracking-tight">
+              TELUGU AI BOOTCAMP 2.0
+              <br />
+              <span className="hero-title-gold font-display">MEGA GRADUATION EVENT 2027</span>
+            </h1>
+            {EVENT.date && (
+              <div className="hero-when">
+                <p className="hero-facts">
+                  {[EVENT.date, EVENT.time, EVENT.venue].filter(Boolean).map((fact) => (
+                    <span key={fact}>{fact}</span>
+                  ))}
+                </p>
+                <DaysLeft startsAt={EVENT.startsAt} />
+              </div>
+            )}
+            <p className="mt-4 max-w-lg text-[clamp(.9rem,2.6vw,1.125rem)] font-medium text-foreground/85 lg:mt-6 lg:text-lg">
+              Celebrating Innovation. Recognizing Excellence. Empowering the Next Generation of AI
+              Creators.
+            </p>
+          </div>
           <EventTimeline details={heroDetails} />
           <div className="mt-10 flex flex-wrap gap-4">
             <a
@@ -409,7 +429,7 @@ function Index() {
         <SectionTitle
           eyebrow="Registration"
           title="Book Your Graduation Day Pass"
-          sub="Reserve your seat at the Telugu AI Bootcamp 2.0 Mega Graduation Event 2026. Two passes are available — pick the one you want on the payment page."
+          sub="Reserve your seat at the Telugu AI Bootcamp 2.0 Mega Graduation Event 2027. Two passes are available — pick the one you want on the payment page."
         />
 
         <div className="grid gap-7">
@@ -445,6 +465,12 @@ function Index() {
 
         {/* CTA */}
         <div className="mt-12 flex flex-col items-center gap-4">
+          {EVENT.date && (
+            <p className="text-balance text-center text-xl font-semibold sm:text-2xl">
+              Join us on <span className="whitespace-nowrap text-gold">{EVENT.date}</span>
+              {EVENT.time && `, ${EVENT.time}`}
+            </p>
+          )}
           <a
             href={REGISTER_LINK}
             target="_blank"
@@ -475,8 +501,14 @@ function Index() {
             <dl>
               <dt className="location-label">Venue</dt>
               <dd className="mb-4 mt-1 text-2xl font-bold text-gold">{show(EVENT.venue)}</dd>
-              <dt className="location-label">Address</dt>
-              <dd className="mt-1 text-lg font-semibold">{show(EVENT.address || EVENT.location)}</dd>
+              {(EVENT.address || EVENT.location || !directions) && (
+                <>
+                  <dt className="location-label">Address</dt>
+                  <dd className="mt-1 text-lg font-semibold">
+                    {show(EVENT.address || EVENT.location)}
+                  </dd>
+                </>
+              )}
             </dl>
             {directions ? (
               <a

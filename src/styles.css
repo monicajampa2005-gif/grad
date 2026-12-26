@@ -185,6 +185,17 @@
   }
   .hero-content { position: relative; }
   .hero-title { font-size: clamp(1.1rem, 5.8vw, 3.25rem); text-wrap: balance; }
+  /* Date, time and venue in one line under the title, with the days left */
+  .hero-when { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: .9rem; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: .1rem 0; font-size: clamp(.875rem, 2.4vw, 1.125rem); font-weight: 600; line-height: 1.4; color: #fff; }
+  .days-left { padding: .3rem .9rem; border-radius: 99px; border: 1px solid color-mix(in oklab, var(--gold) 75%, transparent); background: rgb(60 36 0 / .6); color: #ffd55e; font-size: .875rem; font-weight: 700; white-space: nowrap; }
+  @media (width < 64rem) { .hero-facts { flex-direction: column; } }
+  @media (width >= 64rem) {
+    /* Each fact has a bar before it; the one that starts a row falls in the clipped strip on the left */
+    .hero-facts { --bar: 1.5rem; margin-left: calc(var(--bar) * -1); clip-path: inset(0 0 0 var(--bar)); font-size: clamp(.95rem, 1.25vw, 1.3rem); }
+    .hero-facts > span { position: relative; padding-left: var(--bar); }
+    .hero-facts > span::before { content: "|"; position: absolute; left: .6rem; color: var(--gold); }
+  }
   .hero-title-gold {
     display: block;
     text-wrap: balance;
@@ -228,10 +239,9 @@
     .hero { grid-template-columns: 1fr calc(var(--half) * 1.43 + var(--edge)); align-content: center; padding: 6.5rem 0 3rem 1rem; }
     .hero-content { display: contents; }
     .hero-content > * { position: relative; grid-column: 1 / -1; margin-right: 1rem; }
-    .hero-content > .hero-title { grid-area: 1 / 1; align-self: end; margin-right: 0; }
-    .hero-content > p { grid-area: 2 / 1; margin-right: 0; }
+    .hero-content > .hero-intro { grid-area: 1 / 1; align-self: center; margin-right: 0; }
     .hero-title-gold { background-image: linear-gradient(to bottom, #ffd029, #ffa400); filter: drop-shadow(0 2px 5px rgb(0 0 30 / .75)); } /* deeper gold: small letters look washed out in the pale one */
-    .hero-art { grid-area: 1 / 2 / span 2; }
+    .hero-art { grid-area: 1 / 2; }
   }
   @media (width >= 64rem) {
     .hero { --edge: max(var(--page-side), 16vw - 7.7rem); --half: clamp(265px, min(31vw, 55vh - 4.25rem), 560px); grid-template-columns: 1fr 1fr; }
@@ -629,6 +639,8 @@
   .ticket-small { font-size: .7rem; font-weight: 600; color: var(--soft); }
   .ticket-soft { color: var(--soft); }
   .ticket-badge { padding: .2rem .7rem; border-radius: 99px; background: #1a1200; color: #ffd766; letter-spacing: .04em; text-transform: none; }
+  .ticket-family { display: flex; align-items: center; gap: .65rem; width: fit-content; margin-top: 1.1rem; padding: .5rem .95rem; border: 1.5px dashed currentColor; border-radius: .8rem; font-size: .95rem; font-weight: 600; line-height: 1.3; }
+  .ticket-family b { font-size: 1.15em; font-weight: 800; }
   .ticket-barcode { width: 9.5rem; height: 2.75rem; fill: currentColor; }
   .ticket-vip { --soft: rgb(48 30 0 / .92); --tear: rgb(60 35 0 / .5); color: #160f00; filter: drop-shadow(0 16px 32px rgb(255 180 20 / .35)); }
   .ticket-vip .ticket-paper { background: linear-gradient(110deg, #fff0ae, #ffc93c 35%, #ffe48a 55%, #f0a818); }

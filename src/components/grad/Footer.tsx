@@ -81,7 +81,7 @@ export function Footer({ links }: { links: readonly (readonly [label: string, hr
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2026 Super AI Academy · Telugu AI Bootcamp 2.0 Mega Graduation Event</p>
+        <p>© 2027 Super AI Academy · Telugu AI Bootcamp 2.0 Mega Graduation Event</p>
         <p>
           Crafted with{" "}
           <Heart role="img" aria-label="love" className="mx-0.5 inline h-4 w-4 fill-current align-[-0.15em] text-gold" />{" "}

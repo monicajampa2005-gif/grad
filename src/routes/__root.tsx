@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Telugu AI Bootcamp 2.0 – Mega Graduation Event 2026" },
+      { title: "Telugu AI Bootcamp 2.0 – Mega Graduation Event 2027" },
       { name: "description", content: "Official mega graduation celebration of the Telugu AI Bootcamp 2.0 by Super AI Academy." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Telugu AI Bootcamp – Graduation Day 2026" },
+      { property: "og:title", content: "Telugu AI Bootcamp – Graduation Day 2027" },
       { property: "og:description", content: "Official graduation celebration of the Telugu AI Bootcamp by Super AI Academy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

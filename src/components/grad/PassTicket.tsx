@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Users } from "lucide-react";
 
 type PassTicketProps = {
   kind: "vip" | "normal";
@@ -34,7 +34,7 @@ export function PassTicket({ kind, name, tagline, price, perks, details, badge }
       <div className="ticket-paper">
         <div className="ticket-main">
           <p className="ticket-small flex flex-wrap items-center gap-x-4 gap-y-2 uppercase tracking-[0.2em]">
-            Telugu AI Bootcamp 2.0 · Graduation 2026
+            Telugu AI Bootcamp 2.0 · Graduation 2027
             {badge && <span className="ticket-badge">{badge}</span>}
           </p>
           <h3 className="mt-2 text-4xl font-bold uppercase leading-tight sm:text-5xl">{name}</h3>
@@ -47,6 +47,12 @@ export function PassTicket({ kind, name, tagline, price, perks, details, badge }
               </li>
             ))}
           </ul>
+          <p className="ticket-family">
+            <Users aria-hidden className="h-5 w-5 shrink-0" />
+            <span>
+              Bring your family: <b>₹500</b> for each family member
+            </span>
+          </p>
           <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
             {details.map(([label, value]) => (
               <div key={label}>
