@@ -43,10 +43,8 @@ const EVENT = {
   location: "",
   mapsLink: "",
 };
-// Razorpay page opened by the "Register & Pay" button.
-const REGISTER_LINK = "https://rzp.io/rzp/qmOxfLFC";
-/** Where "Login/Register" in the navbar goes. */
-const LOGIN_LINK = "https://graduation-day-two.vercel.app";
+// Opened by "Register & Pay" and by "Login/Register" in the navbar.
+const REGISTER_LINK = "https://graduation-day-two.vercel.app";
 const TBA = "Announcing soon";
 const show = (v: string) => v || TBA;
 const detailsPending = !EVENT.date || !EVENT.time || !EVENT.venue || !EVENT.location;
@@ -353,7 +351,7 @@ function Index() {
     <div className="min-h-screen overflow-x-clip">
       <Navbar
         links={NAV_LINKS}
-        login={["Login/Register", LOGIN_LINK]}
+        login={["Login/Register", REGISTER_LINK]}
         cta={["Discover the Event", "#event"]}
       />
 
